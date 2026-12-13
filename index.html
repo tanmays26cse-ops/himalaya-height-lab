@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f0e8">
+  <title>Himalaya Height Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Himalaya Height Lab home"><span class="brand-mark">▲</span><span>FIELDNOTES <b>/ HIMALAYA</b></span></a>
+      <div class="top-meta"><span class="live-dot"></span> INTERACTIVE TERRAIN STUDY <span class="meta-sep">·</span> WGS 84</div>
+      <a class="source-link" href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">DATA SOURCES ↗</a>
+    </header>
+    <section class="hero">
+      <div><p class="eyebrow">01 — THE HIGH MOUNTAINS OF ASIA</p><h1>Himalaya <i>Height Lab</i></h1><p class="intro">Explore the shape of the world's highest mountain region. Click anywhere on the terrain to inspect an approximate elevation.</p></div>
+      <div class="hero-stat"><span>HIGHEST NAMED PEAK</span><strong>8,848.86 <small>m</small></strong><em>EVEREST · NEPAL / CHINA</em></div>
+    </section>
+    <section class="workspace">
+      <div class="map-frame"><div id="map" aria-label="Interactive elevation map of the Himalayas"></div>
+        <div class="map-label"><span class="live-dot"></span> TERRAIN VIEW <span>·</span> <span id="zoom-readout">ZOOM 5.0</span></div>
+        <div id="cursor-coordinates" class="cursor-coordinates" aria-live="polite">MOVE CURSOR OVER MAP</div>
+        <div id="legend-elevation" class="elevation-legend" aria-label="Elevation colour legend">
+          <p>HEIGHT ABOVE SEA LEVEL</p>
+          <div><span class="legend-swatch low"></span> 0–1,000 m</div>
+          <div><span class="legend-swatch green"></span> 1,000–2,500 m</div>
+          <div><span class="legend-swatch gold"></span> 2,500–4,000 m</div>
+          <div><span class="legend-swatch brown"></span> 4,000–6,000 m</div>
+          <div><span class="legend-swatch snow"></span> 6,000 m and above</div>
+        </div>
+        <div id="legend-slope" class="elevation-legend" aria-label="Slope colour legend" hidden>
+          <p>SLOPE · DEGREES</p>
+          <div><span class="legend-swatch low"></span> 0–5° · gentle</div>
+          <div><span class="legend-swatch green"></span> 5–15° · moderate</div>
+          <div><span class="legend-swatch gold"></span> 15–30° · steep</div>
+          <div><span class="legend-swatch brown"></span> 30°+ · very steep</div>
+        </div>
+        <div id="legend-aspect" class="elevation-legend" aria-label="Aspect colour legend" hidden>
+          <p>ASPECT · DOWNHILL DIRECTION</p>
+          <div><span class="legend-swatch aspect-n"></span> N / NE</div>
+          <div><span class="legend-swatch aspect-e"></span> E / SE</div>
+          <div><span class="legend-swatch aspect-s"></span> S / SW</div>
+          <div><span class="legend-swatch aspect-w"></span> W / NW</div>
+          <div><span class="legend-swatch aspect-flat"></span> Nearly flat</div>
+        </div>
+        <button id="reset-view" class="icon-button" title="Reset map view" aria-label="Reset map view">⌖</button>
+        <div class="map-hint">CLICK MAP FOR HEIGHT, SLOPE &amp; ASPECT</div>
+        <div id="map-error" class="map-error" hidden>Map tiles could not load. Check your internet connection and refresh.</div>
+      </div>
+      <aside class="side-panel">
+        <section class="panel-block readout-block"><p class="panel-kicker">POINT INSPECTOR <span class="tiny-dot"></span></p><h2 id="point-name">Select a point</h2><div class="elevation-number"><span id="elevation-value">—</span><small>m</small></div><p id="point-coords" class="coords">Click the map to sample terrain</p><div class="analysis-readouts"><div><small>SLOPE</small><b id="point-slope">—</b></div><div><small>FACING</small><b id="point-aspect">—</b></div></div><p class="readout-note">Slope and facing direction are estimated from nearby elevation samples. Values are for learning, not field surveying.</p></section>
+        <section class="panel-block map-modes"><p class="panel-kicker">ANALYSIS MAPS <span>04</span></p><div class="mode-buttons" role="group" aria-label="Choose terrain analysis map"><button class="mode-button active" data-mode="elevation" aria-pressed="true">Elevation</button><button class="mode-button" data-mode="slope" aria-pressed="false">Slope</button><button class="mode-button" data-mode="aspect" aria-pressed="false">Aspect</button></div><p id="mode-description" class="mode-description">Colour shows height above sea level. Slope and aspect overlays use the elevation data.</p></section>
+        <section class="panel-block controls"><p class="panel-kicker">MAP CONTROLS <span>02</span></p>
+          <label class="control-row"><span><b>Hillshade</b><small>Show terrain relief</small></span><input id="hillshade-toggle" type="checkbox" checked><span class="switch"></span></label>
+          <label class="control-row"><span><b>3D terrain</b><small>Tilt to see mountain form</small></span><input id="terrain-toggle" type="checkbox"><span class="switch"></span></label>
+          <div class="slider-row"><label for="exaggeration"><b>Vertical exaggeration</b><small><span id="exaggeration-value">1.5</span>×</small></label><input id="exaggeration" type="range" min="1" max="3" step="0.1" value="1.5"></div>
+        </section>
+        <section class="panel-block peaks"><p class="panel-kicker">LANDMARKS <span>03</span></p><button class="peak-row" data-lng="86.9250" data-lat="27.9881" data-name="Mount Everest"><span class="peak-index">01</span><span><b>Mount Everest</b><small>Nepal / China</small></span><strong>8,848 m</strong></button><button class="peak-row" data-lng="76.5133" data-lat="35.8808" data-name="K2"><span class="peak-index">02</span><span><b>K2</b><small>Pakistan / China</small></span><strong>8,611 m</strong></button><button class="peak-row" data-lng="88.1475" data-lat="27.7025" data-name="Kangchenjunga"><span class="peak-index">03</span><span><b>Kangchenjunga</b><small>India / Nepal</small></span><strong>8,586 m</strong></button><p class="peak-footnote">Peak heights shown for orientation.</p></section>
+        <footer class="panel-footer">ELEVATION DATA · MAPZEN TERRAIN TILES / AWS<br>MapLibre GL JS · Open data. Explore responsibly.</footer>
+      </aside>
+    </section>
+    <section class="field-guide">
+      <div class="guide-heading">
+        <p class="eyebrow">02 — A QUICK FIELD GUIDE</p>
+        <h2>Read the mountains<br><i>layer by layer.</i></h2>
+        <p>Use the map modes to look at the same terrain in different ways. Click a location to compare its height, steepness and downhill-facing direction.</p>
+      </div>
+      <div class="guide-cards">
+        <article class="guide-card">
+          <span class="guide-number">01</span>
+          <div class="guide-icon">↗</div>
+          <h3>Elevation</h3>
+          <p>Shows height above sea level. Greens mark lower terrain; pale colours mark the highest ground.</p>
+          <span class="guide-tag">HEIGHT · METRES</span>
+        </article>
+        <article class="guide-card">
+          <span class="guide-number">02</span>
+          <div class="guide-icon">∠</div>
+          <h3>Slope</h3>
+          <p>Shows how quickly the land rises or falls. A larger angle means a steeper slope.</p>
+          <span class="guide-tag">STEEPNESS · DEGREES</span>
+        </article>
+        <article class="guide-card">
+          <span class="guide-number">03</span>
+          <div class="guide-icon">✥</div>
+          <h3>Aspect</h3>
+          <p>Shows the compass direction that a slope faces downhill. Nearly flat ground has no meaningful direction.</p>
+          <span class="guide-tag">DIRECTION · COMPASS</span>
+        </article>
+      </div>
+    </section>
+    <section class="data-note">
+      <div><p class="eyebrow">03 — ABOUT THE DATA</p><h2>A useful view of a vast landscape.</h2></div>
+      <p>Elevation tiles are streamed from the public Mapzen Terrain Tiles dataset on AWS. The analysis uses nearby samples from that elevation model, so results are approximate and can look blocky at some zoom levels. This explorer is for learning and visual comparison, not precise surveying.</p>
+      <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">EXPLORE THE DATA SOURCE ↗</a>
+    </section>
+    <footer class="page-footer"><span>HIMALAYA HEIGHT LAB <span class="footer-muted">— A STUDENT TERRAIN EXPLORER</span></span><span>MADE TO EXPLORE · BUILT TO EDIT</span></footer>
+  </main>
+  <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
