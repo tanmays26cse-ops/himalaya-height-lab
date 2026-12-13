@@ -3,3 +3,27 @@
 @media(max-width:930px){.map-layout{grid-template-columns:1fr}.map-frame{min-height:550px}.inspector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:0;border-top:1px solid var(--line)}.map-credit{grid-column:1/-1}.image-lab,.guide{grid-template-columns:1fr;gap:25px}.section-heading>p:last-child{max-width:650px}.data-footer{grid-template-columns:1fr 1.5fr}.data-footer a{grid-column:2}}@media(max-width:620px){.topbar{height:58px;padding:0 16px}.top-label{display:none}.page{padding:0 15px}.hero{padding:35px 0 22px}.hero h1{font-size:43px}.hero-fact{display:none}.lede{font-size:12px}.map-frame{min-height:460px}.coordinate-readout{right:54px;top:auto;bottom:53px;padding:8px;font-size:8px}.map-legend{left:10px;top:10px;padding:10px 11px;min-width:160px}.map-legend span{font-size:9px}.inspector{grid-template-columns:1fr}.inspector-section{padding:18px}.map-credit{grid-column:auto}.image-lab,.guide{padding:55px 0}.image-tabs{width:100%;margin:0}.image-mode{flex:1}.file-name{max-width:145px}.preview-area{min-height:230px;padding:10px}.image-note{grid-template-columns:1fr;gap:4px}.guide-grid{grid-template-columns:1fr}.guide-grid article{min-height:155px}.guide-grid h3{margin-top:20px}.data-footer{grid-template-columns:1fr;gap:8px}.data-footer a{grid-column:auto}.footer{gap:14px;font-size:7px}.footer span:last-child{text-align:right}}
 .top-actions{display:flex;align-items:center;gap:10px}.image-jump{padding:9px 12px;border:1px solid #416b5650;border-radius:999px;background:#416b56;color:white;text-decoration:none;font:9px var(--mono);letter-spacing:.05em}.image-jump:hover{background:#31563f}@media(max-width:620px){.top-actions{gap:6px}.image-jump,.top-link{padding:7px 8px;font-size:8px}}
 
+/* Give the personal heightmap tool a compact, clear upload workspace. */
+.image-lab{gap:clamp(28px,4vw,58px);padding:clamp(52px,7vw,82px) 0}
+.image-card{border-color:#46645140;border-radius:18px;background:rgba(255,255,255,.82);box-shadow:0 22px 58px rgba(35,65,49,.12)}
+.image-toolbar{gap:12px;padding:18px 20px;background:linear-gradient(135deg,#fffefa,#f5f7ef)}
+#heightmap-file{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#heightmap-file:focus-visible+.file-name{outline:2px solid var(--copper);outline-offset:4px}
+.upload-button{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid #315640;border-radius:9px;background:linear-gradient(135deg,#416b56,#315640);box-shadow:0 5px 13px rgba(49,86,64,.2);color:#fff;font-size:12px;font-weight:700;letter-spacing:.01em;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.upload-button::before{content:'↑';display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#ffffff24;font-size:15px;line-height:1}
+.upload-button:hover{transform:translateY(-1px);background:linear-gradient(135deg,#315640,#254331);box-shadow:0 8px 18px rgba(49,86,64,.24)}
+.file-name{flex:1;min-width:120px;max-width:none;padding:0 3px;color:#596c60;font-size:11px}
+.image-tabs{padding:4px;border:1px solid #d9e1d6;border-radius:10px;background:#eef2e9}
+.image-mode{border:0;border-radius:7px;background:transparent;color:#617268;font-size:11px;font-weight:600;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.image-mode:hover{background:#fff;color:#315640}
+.image-mode.active{background:#fff;color:#315640;box-shadow:0 2px 7px rgba(30,55,38,.13)}
+.image-status{padding:10px 20px;background:#f8faf5;color:#687a6e;font-size:11px}
+.preview-area{min-height:245px;padding:22px;background:radial-gradient(ellipse at 50% 40%,#f9fbf6 0,#eff4ec 70%);}
+#image-analysis-canvas{max-height:440px}
+.image-placeholder{gap:10px;padding:18px}
+.image-placeholder span{width:48px;height:48px;border-radius:15px;background:#e7eee5;font-size:26px}
+.image-placeholder b{color:#405b49;font-size:13px}
+.image-placeholder small{color:#819087;font-size:11px}
+.image-note{grid-template-columns:82px 1fr;padding:15px 20px 18px;background:#fffefa;font-size:11px}
+@media(max-width:620px){.image-toolbar{padding:14px;gap:10px}.file-name{flex-basis:calc(100% - 150px);font-size:10px}.image-tabs{order:3}.image-status{padding:10px 14px}.preview-area{min-height:205px;padding:12px}.image-note{grid-template-columns:1fr;padding:13px 14px}}
+
